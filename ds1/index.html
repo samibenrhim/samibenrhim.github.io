@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-évaluation DS1</title>
+<meta name="description" content="Corrige ta copie du DS1 de maths étape par étape : Juste, Partiel ou Faux, et ta note sur 20 se calcule toute seule.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Auto-évaluation DS1 · Maths 1ère année">
+<meta property="og:description" content="Corrige ta copie étape par étape : ta note sur 20 se calcule toute seule. Lycée Pilote Nabeul.">
+<meta property="og:url" content="https://samibenrhim.github.io/ds1/">
+<meta property="og:image" content="https://samibenrhim.github.io/ds1/apercu.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Auto-évaluation DS1 : la correction étape par étape avec Juste, Partiel, Faux et la note sur 20">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2f86'/%3E%3Cpath d='M17 33l10 10 20-22' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1d2f86">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@700&display=swap">
+<style>
+:root{color-scheme:light;
+  --bg:#fff;--card:#fff;--ink:#141a33;--pen:#1f3a9e;--mark:#cf2338;--muted:#596079;--line:#e0e3ee;--soft:#f4f5fa;
+  --head:#1d2f86;--ok:#1d8a52;--ok-s:#e1f3e8;--mid:#9c6300;--mid-s:#fbeed2;--ko:#c73737;--ko-s:#fbe6e6;--nt:#626b80;--nt-s:#eceef4}
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#0c1230;--card:#131b40;--ink:#e7eaf6;--pen:#b4c1ff;--mark:#ff7482;--muted:#a3abc6;--line:#28325f;--soft:#19224d;
+  --head:#18226e;--ok:#5bcc93;--ok-s:#113427;--mid:#f0b24c;--mid-s:#3a2b0d;--ko:#ff8585;--ko-s:#3e1820;--nt:#a6aec3;--nt-s:#232b4d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --bg:#0c1230;--card:#131b40;--ink:#e7eaf6;--pen:#b4c1ff;--mark:#ff7482;--muted:#a3abc6;--line:#28325f;--soft:#19224d;
+  --head:#18226e;--ok:#5bcc93;--ok-s:#113427;--mid:#f0b24c;--mid-s:#3a2b0d;--ko:#ff8585;--ko-s:#3e1820;--nt:#a6aec3;--nt-s:#232b4d}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.hand{font-family:Kalam,"Comic Sans MS","Segoe Print",cursive;font-weight:700}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:20;background:var(--head);color:#fff;padding:10px 16px 10px;box-shadow:0 2px 10px rgba(10,16,50,.25)}
+.hin{max-width:820px;margin:0 auto}
+.r1{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.r1 h1{margin:0;font-size:18px;line-height:1.2;font-weight:700}
+.r1 p{margin:2px 0 0;font-size:13px;opacity:.82}
+.sc{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.sc span{font-size:16px;opacity:.8;font-weight:600}
+.r2{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:inherit;transition:width .3s}
+.pot{background:#fbeed2;color:#5f3c00;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.nav{display:flex;gap:5px;margin-top:9px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;min-height:36px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600;padding:0 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nav button b{font-weight:800}
+
+/* Contenu */
+main{max-width:820px;margin:0 auto;padding:4px 16px calc(100px + env(safe-area-inset-bottom))}
+.intro{color:var(--muted);margin:16px 2px 4px}
+.warn{background:var(--ko-s);color:var(--ko);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:14px}
+.exh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:30px 2px 6px;scroll-margin-top:calc(var(--hh,150px) + 8px)}
+.exh h2{margin:0;color:var(--mark);font-size:27px;line-height:1.1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.exh h2 small{font-size:19px}
+.exh span{font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.exh span em{font-style:normal;color:var(--muted);font-weight:600}
+.ctx,.grp{margin:8px 2px;color:var(--ink)}
+.grp{margin-top:20px;font-weight:500}
+.grp .hand{color:var(--mark);font-size:19px;margin-right:4px}
+details.fig{margin:6px 0 4px}
+details.fig summary{display:inline-flex;align-items:center;min-height:36px;color:var(--pen);font-weight:600;font-size:14px;cursor:pointer;list-style:none}
+details.fig summary::-webkit-details-marker{display:none}
+details.fig summary::before{content:"▸";margin-right:6px;transition:transform .2s}
+details.fig[open] summary::before{transform:rotate(90deg)}
+.sv{display:flex;justify-content:center;padding:6px 0 10px}
+.sv svg{max-width:100%;height:auto;overflow:visible}
+.sv .l{stroke:var(--pen);stroke-width:1.7;fill:none}
+.sv .c{stroke:var(--mark);stroke-width:1.5;fill:none}
+.sv .ci{stroke:var(--mark);stroke-width:1.3;fill:none;opacity:.8}
+.sv .ra,.sv .ar,.sv .tk,.sv .pa{stroke:var(--pen);stroke-width:1.2;fill:none}
+.sv .dm{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.sv .tk2{stroke:var(--muted);stroke-width:1}
+.sv .pt{fill:var(--ink)}
+.sv .lb{fill:var(--ink);font:italic 600 16px "Times New Roman",Georgia,serif;text-anchor:middle}
+.sv .an{fill:var(--mark);font:600 13px Inter,sans-serif;text-anchor:middle}
+.sv .dl{fill:var(--muted);font:500 13px Inter,sans-serif;text-anchor:middle}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px;margin:10px 0 14px;scroll-margin-top:calc(var(--hh,150px) + 8px);box-shadow:0 1px 2px rgba(20,26,51,.05)}
+.qh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.qn{color:var(--mark);font-size:22px;line-height:1.1}
+.qs{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
+.qs b{font-size:19px;font-weight:800}
+.qs span{color:var(--muted);font-weight:600;font-size:14px}
+.qs em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
+.qs em.ok{color:var(--ok)}
+.en{margin:6px 0 2px;font-weight:500}
+.st{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:8px;border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.mg{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:1px}
+.mg .hand{color:var(--mark);font-size:19px;line-height:1}
+.ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;border:1.5px dashed var(--line);color:transparent}
+.ic.J{background:var(--ok);border:0;color:#fff}.ic.P{background:var(--mid);border:0;color:#fff}.ic.F{background:var(--ko);border:0;color:#fff}.ic.N{background:var(--nt);border:0;color:#fff}
+.tx{color:var(--pen)}
+.ln{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.ln.cont{padding-left:1.1em}
+.j{color:var(--muted);font-style:italic}
+.tx .katex{font-size:1.07em}
+.katex .fbox,.katex .boxpad{border-color:var(--mark)!important}
+.ctl{grid-column:1/-1}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.seg button{min-height:50px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;line-height:1.15;transition:background .15s,border-color .15s}
+.seg b{font-size:13px;font-weight:700}
+.seg span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg .on.J{background:var(--ok-s);border-color:var(--ok)}.seg .on.J *{color:var(--ok)}
+.seg .on.P{background:var(--mid-s);border-color:var(--mid)}.seg .on.P *{color:var(--mid)}
+.seg .on.F{background:var(--ko-s);border-color:var(--ko)}.seg .on.F *{color:var(--ko)}
+.seg .on.N{background:var(--nt-s);border-color:var(--nt)}.seg .on.N *{color:var(--nt)}
+.why{margin-top:8px;padding:10px;border-radius:12px;background:var(--soft)}
+.why p{margin:0 0 7px;font-size:14px;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px;line-height:1.2;text-align:left}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rem{margin:12px 0 10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px;color:var(--pen)}
+.rem b{color:var(--muted);font-weight:600}
+.q>.ctl:last-child,.st:last-child{padding-bottom:10px}
+
+/* Bilan */
+#bilan{margin-top:34px;scroll-margin-top:calc(var(--hh,150px) + 8px)}
+#bilan h2{margin:0 2px 12px;font-size:27px;color:var(--mark);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big div{border-radius:16px;padding:14px;background:var(--head);color:#fff}
+.big div+div{background:var(--mid-s);color:var(--ink)}
+.big span{display:block;font-size:14px;font-weight:600;opacity:.85}
+.big b{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.big small{font-size:16px;font-weight:600;opacity:.8}
+.big em{display:block;font-style:normal;font-size:13px;line-height:1.35;margin-top:2px}
+.note{color:var(--muted);font-size:14px;margin:10px 2px 0}
+#bilan h3{font-size:17px;margin:26px 2px 10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;margin:0 2px 12px;font-size:15px}
+.row .v{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .v small{color:var(--muted);font-weight:500}
+.trk{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.trk i{display:block;height:100%;border-radius:inherit;background:var(--pen)}
+.row.av .trk i{background:var(--mid)}.row.na .trk i{background:var(--nt)}
+.tag{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:var(--mid);background:var(--mid-s);border-radius:6px;padding:0 6px;vertical-align:1px}
+.redo{list-style:none;margin:0;padding:0}
+.redo button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px;min-height:56px}
+.redo li:first-child button{border-top:0}
+.redo .n{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--ko-s);color:var(--ko);font-weight:800;font-size:14px;display:grid;place-items:center}
+.redo .t{font-weight:600}
+.redo .w{grid-column:2;font-size:13px;color:var(--muted)}
+.redo .l{grid-row:1/3;grid-column:3;color:var(--ko);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);margin:0 2px}
+.fld{display:block;margin:26px 2px 0}
+.fld span{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.fld input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin:14px 2px 0}
+.btn{min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.btn.pri{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.btn.dng{background:var(--ko);border-color:var(--ko);color:#fff}
+.cf{margin:10px 2px 0;padding:12px;border-radius:12px;background:var(--ko-s)}
+.cf p{margin:0 0 10px;font-weight:600;color:var(--ko)}
+.cf .acts{margin:0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+footer p{margin:2px 0}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(8,12,30,.5);display:grid;place-items:center;padding:16px;z-index:60}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:16px;padding:16px;width:min(560px,100%)}
+.mbox p{margin:0 0 8px;font-weight:600}
+.mbox textarea{width:100%;height:50vh;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.mbox .btn{width:100%;margin-top:10px}
+@media (min-width:700px){.q{padding:18px 20px 6px}.st{grid-template-columns:56px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="hin">
+    <div class="r1">
+      <div><h1>Auto-évaluation DS1</h1><p>Maths · 1ère année · 10/12/2026</p></div>
+      <div class="sc" aria-live="polite"><b id="hs">0</b> <span>/ 20</span></div>
+    </div>
+    <div class="r2"><div class="bar" id="hb" role="progressbar" aria-label="Questions évaluées"><i></i></div><span id="hp">0 / 23</span><span class="pot" id="hq">Potentiel 0</span></div>
+    <nav class="nav" id="nav" aria-label="Aller à"></nav>
+  </div>
+</header>
+<main>
+<p class="intro">Compare chaque étape de la correction avec ta copie, puis choisis <b>Juste</b>, <b>Partiel</b>, <b>Faux</b> ou <b>Non traité</b>. La note se calcule toute seule.</p>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+<div id="app"></div>
+<section id="bilan" aria-labelledby="bt">
+  <h2 class="hand" id="bt">Bilan</h2>
+  <div id="bb"></div>
+  <label class="fld" for="eleve"><span>Nom et classe (facultatif, pour le rapport)</span><input id="eleve" autocomplete="off" placeholder="ex. Yasmine, 1ère année 3"></label>
+  <div class="acts"><button class="btn" id="rz" data-act="ask">↺ Réinitialiser</button><button class="btn pri" data-act="copy">Copier le rapport</button></div>
+  <div class="cf" id="cf" hidden><p>Effacer toute ton auto-évaluation ?</p><div class="acts"><button class="btn" data-act="no">Annuler</button><button class="btn dng" data-act="yes">Oui, effacer</button></div></div>
+</section>
+<footer><p>Lycée Pilote Nabeul · Prof : Sami Ben Rhim</p><p>Tes choix restent enregistrés sur cet appareil.</p></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" hidden><div class="mbox"><p>Sélectionne le texte puis copie-le :</p><textarea id="mt" readonly></textarea><button class="btn" data-act="close">Fermer</button></div></div>
+
+<script>
+{
+/* ======================================================================
+   DONNÉES DU DEVOIR : seul bloc à modifier pour un autre devoir.
+   p = points de l'étape (barème du professeur) ; l = lignes de la correction.
+   Formules entre $...$ (LaTeX/KaTeX). Partiel = moitié des points, arrondie
+   au quart supérieur (0,5 → 0,25 ; 0,75 → 0,5 ; rien pour une étape à 0,25) ; "partiel: x" l'impose.
+   ====================================================================== */
+const m = String.raw;
+const FIGS = {"mnp": "<svg viewBox=\"0 0 220.0 152.0\" width=\"220.0\" role=\"img\" aria-label=\"Triangle MNP rectangle en N, angle x en M\"><line class=\"l\" x1=\"26.0\" y1=\"126.0\" x2=\"194.0\" y2=\"126.0\"/><line class=\"l\" x1=\"194.0\" y1=\"126.0\" x2=\"194.0\" y2=\"26.0\"/><line class=\"l\" x1=\"26.0\" y1=\"126.0\" x2=\"194.0\" y2=\"26.0\"/><path class=\"ra\" d=\"M185.0 126.0L185.0 117.0L194.0 117.0\"/><path class=\"ar\" d=\"M56.0 126.0A30 30 0 0 0 51.8 110.7\"/><text class=\"an\" x=\"65.5\" y=\"119.1\">x</text><circle class=\"pt\" cx=\"26.0\" cy=\"126.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"194.0\" cy=\"126.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"194.0\" cy=\"26.0\" r=\"2.6\"/><text class=\"lb\" x=\"12.0\" y=\"132.0\">M</text><text class=\"lb\" x=\"202.0\" y=\"142.0\">N</text><text class=\"lb\" x=\"202.0\" y=\"22.0\">P</text></svg>", "abc": "<svg viewBox=\"0 0 326.0 247.2\" width=\"326.0\" role=\"img\" aria-label=\"Triangle ABC rectangle en A avec H sur [BC] et D sur [AC]\"><line class=\"l\" x1=\"148.0\" y1=\"28.0\" x2=\"28.0\" y2=\"162.2\"/><line class=\"l\" x1=\"28.0\" y1=\"162.2\" x2=\"298.0\" y2=\"162.2\"/><line class=\"l\" x1=\"148.0\" y1=\"28.0\" x2=\"298.0\" y2=\"162.2\"/><line class=\"c\" x1=\"148.0\" y1=\"28.0\" x2=\"148.0\" y2=\"162.2\"/><line class=\"c\" x1=\"148.0\" y1=\"162.2\" x2=\"214.7\" y2=\"87.6\"/><path class=\"ra\" d=\"M142.0 34.7L148.7 40.7L154.7 34.0\"/><path class=\"ra\" d=\"M148.0 153.2L157.0 153.2L157.0 162.2\"/><path class=\"ra\" d=\"M208.7 94.3L215.4 100.3L221.4 93.6\"/><circle class=\"pt\" cx=\"148.0\" cy=\"28.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"162.2\" r=\"2.6\"/><circle class=\"pt\" cx=\"298.0\" cy=\"162.2\" r=\"2.6\"/><circle class=\"pt\" cx=\"148.0\" cy=\"162.2\" r=\"2.6\"/><circle class=\"pt\" cx=\"214.7\" cy=\"87.6\" r=\"2.6\"/><text class=\"lb\" x=\"148.0\" y=\"18.0\">A</text><text class=\"lb\" x=\"14.0\" y=\"168.2\">B</text><text class=\"lb\" x=\"310.0\" y=\"168.2\">C</text><text class=\"lb\" x=\"146.0\" y=\"182.2\">H</text><text class=\"lb\" x=\"226.7\" y=\"83.6\">D</text><line class=\"dm\" x1=\"28.0\" y1=\"198.2\" x2=\"148.0\" y2=\"198.2\"/><line class=\"tk2\" x1=\"28.0\" y1=\"193.2\" x2=\"28.0\" y2=\"203.2\"/><line class=\"tk2\" x1=\"148.0\" y1=\"193.2\" x2=\"148.0\" y2=\"203.2\"/><text class=\"dl\" x=\"88.0\" y=\"215.2\">4</text><line class=\"dm\" x1=\"148.0\" y1=\"198.2\" x2=\"298.0\" y2=\"198.2\"/><line class=\"tk2\" x1=\"148.0\" y1=\"193.2\" x2=\"148.0\" y2=\"203.2\"/><line class=\"tk2\" x1=\"298.0\" y1=\"193.2\" x2=\"298.0\" y2=\"203.2\"/><text class=\"dl\" x=\"223.0\" y=\"215.2\">5</text></svg>", "efg": "<svg viewBox=\"0 0 244.0 178.0\" width=\"244.0\" role=\"img\" aria-label=\"Triangle EFG avec M sur [EF] et N sur [EG]\"><line class=\"l\" x1=\"26.0\" y1=\"130.0\" x2=\"94.0\" y2=\"26.0\"/><line class=\"l\" x1=\"94.0\" y1=\"26.0\" x2=\"218.0\" y2=\"130.0\"/><line class=\"l\" x1=\"26.0\" y1=\"130.0\" x2=\"218.0\" y2=\"130.0\"/><line class=\"c\" x1=\"51.8\" y1=\"90.5\" x2=\"99.0\" y2=\"130.0\"/><circle class=\"pt\" cx=\"26.0\" cy=\"130.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"94.0\" cy=\"26.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"218.0\" cy=\"130.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"51.8\" cy=\"90.5\" r=\"2.6\"/><circle class=\"pt\" cx=\"99.0\" cy=\"130.0\" r=\"2.6\"/><text class=\"lb\" x=\"13.0\" y=\"136.0\">E</text><text class=\"lb\" x=\"94.0\" y=\"16.0\">F</text><text class=\"lb\" x=\"230.0\" y=\"136.0\">G</text><text class=\"lb\" x=\"36.8\" y=\"90.5\">M</text><text class=\"lb\" x=\"99.0\" y=\"149.0\">N</text><text class=\"dl\" x=\"122.0\" y=\"168.0\">figure non à l’échelle</text></svg>", "eabc": "<svg viewBox=\"0 0 136.0 249.1\" width=\"136.0\" role=\"img\" aria-label=\"Triangle ABC rectangle isocèle en B, E sur la demi-droite [BA) avec AE = AC\"><line class=\"l\" x1=\"28.0\" y1=\"28.0\" x2=\"28.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"221.1\" x2=\"108.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"141.1\" x2=\"108.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"28.0\" x2=\"108.0\" y2=\"221.1\"/><path class=\"ra\" d=\"M28.0 212.1L37.0 212.1L37.0 221.1\"/><line class=\"tk\" x1=\"22.0\" y1=\"86.8\" x2=\"34.0\" y2=\"86.8\"/><line class=\"tk\" x1=\"22.0\" y1=\"82.3\" x2=\"34.0\" y2=\"82.3\"/><line class=\"tk\" x1=\"70.7\" y1=\"175.3\" x2=\"62.2\" y2=\"183.8\"/><line class=\"tk\" x1=\"73.8\" y1=\"178.5\" x2=\"65.3\" y2=\"187.0\"/><line class=\"tk\" x1=\"22.0\" y1=\"181.1\" x2=\"34.0\" y2=\"181.1\"/><line class=\"tk\" x1=\"68.0\" y1=\"215.1\" x2=\"68.0\" y2=\"227.1\"/><circle class=\"pt\" cx=\"28.0\" cy=\"28.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"141.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"221.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"108.0\" cy=\"221.1\" r=\"2.6\"/><text class=\"lb\" x=\"14.0\" y=\"28.0\">E</text><text class=\"lb\" x=\"13.0\" y=\"146.1\">A</text><text class=\"lb\" x=\"14.0\" y=\"229.1\">B</text><text class=\"lb\" x=\"120.0\" y=\"229.1\">C</text><text class=\"dl\" x=\"12.0\" y=\"186.1\">2</text><text class=\"dl\" x=\"68.0\" y=\"241.1\">2</text></svg>", "cercle": "<svg viewBox=\"0 0 225.7 225.7\" width=\"225.7\" role=\"img\" aria-label=\"Cercle de diamètre [EC] de centre O passant par B, H projeté de B sur (EC)\"><circle class=\"ci\" cx=\"112.8\" cy=\"112.8\" r=\"88.8\"/><line class=\"l\" x1=\"78.8\" y1=\"30.8\" x2=\"78.8\" y2=\"194.9\"/><line class=\"l\" x1=\"78.8\" y1=\"194.9\" x2=\"146.8\" y2=\"194.9\"/><line class=\"l\" x1=\"78.8\" y1=\"126.9\" x2=\"146.8\" y2=\"194.9\"/><line class=\"l\" x1=\"78.8\" y1=\"30.8\" x2=\"146.8\" y2=\"194.9\"/><line class=\"c\" x1=\"112.8\" y1=\"112.8\" x2=\"78.8\" y2=\"194.9\"/><line class=\"c\" x1=\"78.8\" y1=\"194.9\" x2=\"136.9\" y2=\"170.9\"/><path class=\"ra\" d=\"M128.6 174.3L132.0 182.6L140.3 179.2\"/><path class=\"ra\" d=\"M78.8 185.9L87.8 185.9L87.8 194.9\"/><path class=\"ar\" d=\"M120.5 131.3A20 20 0 0 1 105.2 131.3\"/><text class=\"an\" x=\"112.8\" y=\"147.8\">45°</text><circle class=\"pt\" cx=\"78.8\" cy=\"30.8\" r=\"2.6\"/><circle class=\"pt\" cx=\"78.8\" cy=\"126.9\" r=\"2.6\"/><circle class=\"pt\" cx=\"78.8\" cy=\"194.9\" r=\"2.6\"/><circle class=\"pt\" cx=\"146.8\" cy=\"194.9\" r=\"2.6\"/><circle class=\"pt\" cx=\"112.8\" cy=\"112.8\" r=\"2.6\"/><circle class=\"pt\" cx=\"136.9\" cy=\"170.9\" r=\"2.6\"/><text class=\"lb\" x=\"64.8\" y=\"28.8\">E</text><text class=\"lb\" x=\"63.8\" y=\"131.9\">A</text><text class=\"lb\" x=\"64.8\" y=\"204.9\">B</text><text class=\"lb\" x=\"159.8\" y=\"202.9\">C</text><text class=\"lb\" x=\"125.8\" y=\"108.8\">O</text><text class=\"lb\" x=\"149.9\" y=\"172.9\">H</text><text class=\"lb\" x=\"35.3\" y=\"46.8\">(C)</text></svg>", "jik": "<svg viewBox=\"0 0 136.0 249.1\" width=\"136.0\" role=\"img\" aria-label=\"Bissectrices (CJ) et (BI) se coupant en K, droite (AK) parallèle à (EC)\"><line class=\"l\" x1=\"28.0\" y1=\"28.0\" x2=\"28.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"221.1\" x2=\"108.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"141.1\" x2=\"108.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"28.0\" x2=\"108.0\" y2=\"221.1\"/><line class=\"c\" x1=\"108.0\" y1=\"221.1\" x2=\"28.0\" y2=\"188.0\"/><line class=\"c\" x1=\"28.0\" y1=\"221.1\" x2=\"68.0\" y2=\"181.1\"/><line class=\"c\" x1=\"28.0\" y1=\"141.1\" x2=\"51.4\" y2=\"197.7\"/><path class=\"ra\" d=\"M28.0 212.1L37.0 212.1L37.0 221.1\"/><path class=\"pa\" d=\"M61.1 120.9L68.0 124.6L70.3 117.1\"/><path class=\"pa\" d=\"M32.8 165.8L39.7 169.4L42.0 162.0\"/><circle class=\"pt\" cx=\"28.0\" cy=\"28.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"141.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"221.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"108.0\" cy=\"221.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"188.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"68.0\" cy=\"181.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"51.4\" cy=\"197.7\" r=\"2.6\"/><text class=\"lb\" x=\"14.0\" y=\"28.0\">E</text><text class=\"lb\" x=\"13.0\" y=\"146.1\">A</text><text class=\"lb\" x=\"14.0\" y=\"229.1\">B</text><text class=\"lb\" x=\"120.0\" y=\"229.1\">C</text><text class=\"lb\" x=\"14.0\" y=\"193.0\">J</text><text class=\"lb\" x=\"79.0\" y=\"176.1\">I</text><text class=\"lb\" x=\"55.4\" y=\"214.7\">K</text></svg>"};
+const DS = {
+  cle: "autoeval:ds1-1ere-lpn-2026-12",
+  titre: "Auto-évaluation DS1",
+  sousTitre: "Mathématiques · 1ère année · 10 décembre 2026",
+  total: 20,
+  exercices: [
+  { titre: "Exercice 1", court: "Ex 1", questions: [
+    { id: "1-1a", num: "1/ a)", g: m`<span class="hand">1/</span> Pour tout réel $x$, on pose $B = x^3 - x + 6$.`,
+      enonce: m`Factoriser $x^3 + 8$, pour en déduire $B = (x+2)\left[(x-1)^2 + 2\right]$.`, pts: 1, etapes: [
+      { p: 0.5, l: [m`$x^3 + 8 = x^3 + 2^3 = \boxed{(x+2)(x^2 - 2x + 4)}$`,
+                    m`<span class="j">(identité : $a^3 + b^3 = (a+b)(a^2 - ab + b^2)$)</span>`] },
+      { p: 0.5, l: [m`$B = x^3 - x + 6 = (x^3 + 8) - (x + 2)$`, m`$= (x+2)(x^2 - 2x + 4) - (x+2)$`, m`$= (x+2)(x^2 - 2x + 3)$`,
+                    m`$= (x+2)\left[(x^2 - 2x + 1) + 2\right]$`, m`donc $\boxed{B = (x+2)\left[(x-1)^2 + 2\right]}$`] },
+    ]},
+    { id: "1-1b", num: "1/ b)", enonce: m`Déterminer alors le reste de la division euclidienne de $2026^3 + 6$ par $2028$.`, pts: 1, etapes: [
+      { p: 0.5, l: [m`Pour $x = 2026$ :`, m`$B = 2026^3 - 2026 + 6 = (2026 + 2)\left[(2026 - 1)^2 + 2\right]$`, m`$= 2028 \times (2025^2 + 2)$`,
+                    m`donc $2026^3 + 6 = B + 2026 = 2028 \times (2025^2 + 2) + 2026$`] },
+      { p: 0.5, l: [m`Comme $0 \le 2026 < 2028$, le reste est $\boxed{2026}$`] },
+    ]},
+    { id: "1-2a", num: "2/ a)", g: m`<span class="hand">2/</span> Pour tout réel $x$, on pose $A = (x^3 - 1) - 3x + 3$.`,
+      enonce: m`Factoriser $A$.`, pts: 0.5, etapes: [
+      { p: 0.5, l: [m`$A = (x^3 - 1) - 3x + 3$`, m`$= (x-1)(x^2 + x + 1) - 3(x-1)$`,
+                    m`<span class="j">(identité : $a^3 - b^3 = (a-b)(a^2 + ab + b^2)$)</span>`, m`$\boxed{A = (x-1)(x^2 + x - 2)}$`] },
+    ]},
+    { id: "1-2b", num: "2/ b)", enonce: m`En déduire que $A = (x-1)^2(x+2)$.`, pts: 0.5, etapes: [
+      { p: 0.5, l: [m`$x^2 + x - 2 = x^2 - x + 2x - 2 = x(x-1) + 2(x-1)$`, m`$= (x-1)(x+2)$`, m`donc $\boxed{A = (x-1)^2(x+2)}$`] },
+    ]},
+    { id: "1-3", num: "3/", enonce: m`Déterminer $x$ pour que $A + B = 0$.`, pts: 1, etapes: [
+      { p: 0.5, l: [m`$A + B = (x+2)(x-1)^2 + (x+2)\left[(x-1)^2 + 2\right]$`, m`$= (x+2)\left[2(x-1)^2 + 2\right]$`, m`$= 2(x+2)\left[(x-1)^2 + 1\right]$`] },
+      { p: 0.5, l: [m`Or $(x-1)^2 + 1 > 0$, donc : $A + B = 0 \iff x + 2 = 0 \iff \boxed{x = -2}$`] },
+    ]},
+    { id: "1-4a", num: "4/ a)", g: m`<span class="hand">4/</span> On suppose dans cette question que $x$ est un entier naturel différent de $1$.`,
+      enonce: m`Vérifier que $\dfrac{B}{A} = 1 + \dfrac{2}{(x-1)^2}$.`, pts: 0.5, etapes: [
+      { p: 0.5, l: [m`$x$ est un entier naturel différent de $1$, donc $x - 1 \ne 0$ et $x + 2 \ne 0$, d'où $A \ne 0$ :`,
+                    m`$\dfrac{B}{A} = \dfrac{(x+2)\left[(x-1)^2 + 2\right]}{(x-1)^2(x+2)} = \dfrac{(x-1)^2 + 2}{(x-1)^2}$`,
+                    m`$= \boxed{1 + \dfrac{2}{(x-1)^2}}$`] },
+    ]},
+    { id: "1-4b", num: "4/ b)", enonce: m`Déterminer toutes les valeurs de l'entier naturel $x$ pour lesquelles $\dfrac{B}{A}$ est un entier naturel.`, pts: 1, etapes: [
+      { p: 0.25, l: [m`$\dfrac{B}{A}$ est un entier naturel $\iff \dfrac{2}{(x-1)^2}$ est un entier naturel $\iff (x-1)^2$ divise $2$`] },
+      { p: 0.25, l: [m`$\iff (x-1)^2 = 1$ ou $(x-1)^2 = 2$. Or $2$ n'est pas le carré d'un entier, donc $(x-1)^2 = 1$`] },
+      { p: 0.5, l: [m`$\iff x - 1 = 1$ ou $x - 1 = -1 \iff x = 2$ ou $x = 0$`, m`d'où $\boxed{x \in \{0\,;2\}}$`] },
+    ], rem: m`Vérification : $x = 0$ et $x = 2$ donnent $\dfrac{B}{A} = 1 + 2 = 3 \in \mathbb{N}$.`},
+    { id: "1-5a", num: "5/ a)", g: m`<span class="hand">5/</span> On considère l'ensemble $I = \left\{x \in \mathbb{R} \text{ tel que } \sqrt{(2x+1)^2} \le 1\right\}$.`,
+      enonce: m`Montrer que $I = [-1\,,0]$.`, pts: 0.5, etapes: [
+      { p: 0.5, l: [m`$\sqrt{(2x+1)^2} = |2x+1|$, donc :`, m`$\sqrt{(2x+1)^2} \le 1 \iff |2x+1| \le 1 \iff -1 \le 2x + 1 \le 1$`,
+                    m`$\iff -2 \le 2x \le 0$`, m`$\iff -1 \le x \le 0$, d'où $\boxed{I = [-1\,,0]}$`] },
+    ]},
+    { id: "1-5b", num: "5/ b)", enonce: m`Pour tout $x \in I$, montrer que $\dfrac{A}{B} = 1 - \dfrac{2}{(x-1)^2 + 2}$.`, pts: 0.5, etapes: [
+      { p: 0.5, l: [m`Pour $x \in I$ : $x + 2 > 0$ et $(x-1)^2 + 2 > 0$, donc $B \ne 0$ et :`,
+                    m`$\dfrac{A}{B} = \dfrac{(x-1)^2(x+2)}{(x+2)\left[(x-1)^2 + 2\right]} = \dfrac{(x-1)^2 + 2 - 2}{(x-1)^2 + 2}$`,
+                    m`$= \boxed{1 - \dfrac{2}{(x-1)^2 + 2}}$`] },
+    ]},
+    { id: "1-5c", num: "5/ c)", enonce: m`En déduire que pour tout $x \in I$, on a $\dfrac{1}{3} \le \dfrac{A}{B} \le \dfrac{2}{3}$.`, pts: 0.5, etapes: [
+      { p: 0.5, l: [m`$-1 \le x \le 0 \Longrightarrow -2 \le x - 1 \le -1 \Longrightarrow 1 \le (x-1)^2 \le 4$`,
+                    m`<span class="j">(deux réels négatifs sont rangés dans l'ordre inverse de leurs carrés)</span>`,
+                    m`$\Longrightarrow 3 \le (x-1)^2 + 2 \le 6$`,
+                    m`$\Longrightarrow \dfrac{1}{6} \le \dfrac{1}{(x-1)^2 + 2} \le \dfrac{1}{3}$ <span class="j">(inverses)</span>`,
+                    m`$\Longrightarrow \dfrac{1}{3} \le \dfrac{2}{(x-1)^2 + 2} \le \dfrac{2}{3}$`,
+                    m`$\Longrightarrow -\dfrac{2}{3} \le -\dfrac{2}{(x-1)^2 + 2} \le -\dfrac{1}{3}$`,
+                    m`$\Longrightarrow 1 - \dfrac{2}{3} \le \dfrac{A}{B} \le 1 - \dfrac{1}{3}$, soit $\boxed{\dfrac{1}{3} \le \dfrac{A}{B} \le \dfrac{2}{3}}$`] },
+    ]},
+  ]},
+  { titre: "Exercice 2", court: "Ex 2", ctx: m`Répondre par vrai ou faux en justifiant la réponse.`, questions: [
+    { id: "2-1", num: "1/", enonce: m`Pour tout angle aigu $x$, on a : $\cos(x) + \sin(x) > 1$.`, pts: 1, fig: "mnp", etapes: [
+      { p: 0.5, l: [m`Soit $x$ un angle aigu et $MNP$ un triangle rectangle en $N$ tel que $\widehat{NMP} = x$ :`,
+                    m`$\cos(x) + \sin(x) = \dfrac{MN}{MP} + \dfrac{NP}{MP}$`, m`$= \dfrac{MN + NP}{MP}$`] },
+      { p: 0.25, l: [m`Or $MN + NP > MP$ <span class="j">(inégalité triangulaire, $M$, $N$, $P$ non alignés)</span>, donc $\cos(x) + \sin(x) > 1$ ;`] },
+      { p: 0.25, l: [m`$\boxed{\text{VRAI}}$`] },
+    ], rem: m`Autrement : $(\cos x + \sin x)^2 = \cos^2 x + \sin^2 x + 2\cos x \sin x = 1 + 2\cos x \sin x > 1$ et $\cos x + \sin x > 0$, donc $\cos x + \sin x > 1$.`},
+    { id: "2-2", num: "2/", g: m`<span class="hand">2/ et 3/</span> $ABC$ est un triangle rectangle en $A$, $H$ est le projeté orthogonal de $A$ sur $(BC)$ et $D$ est le projeté orthogonal de $H$ sur $(AC)$, avec $HB = 4$ et $HC = 5$.`, gfig: "abc",
+      enonce: m`$AB = 6$.`, pts: 1, etapes: [
+      { p: 0.5, l: [m`Dans le triangle $ABC$ rectangle en $A$, $H$ étant le pied de la hauteur issue de $A$, d'après les relations métriques :`,
+                    m`$AB^2 = BH \times BC = 4 \times (4 + 5) = 36$`] },
+      { p: 0.5, l: [m`donc $AB = \sqrt{36} = 6$ : $\boxed{\text{VRAI}}$`] },
+    ]},
+    { id: "2-3", num: "3/", enonce: m`$HD = \dfrac{8}{3}$.`, pts: 1, etapes: [
+      { p: 0.25, l: [m`Relations métriques dans $ABC$ :`, m`$AH^2 = HB \times HC = 20$, donc $AH = 2\sqrt{5}$`, m`$AC^2 = CH \times CB = 5 \times 9 = 45$, donc $AC = 3\sqrt{5}$`] },
+      { p: 0.5, l: [m`Dans le triangle $AHC$ rectangle en $H$, $D$ est le pied de la hauteur issue de $H$ :`,
+                    m`$HD \times AC = AH \times HC$, donc $HD = \dfrac{AH \times HC}{AC} = \dfrac{2\sqrt{5} \times 5}{3\sqrt{5}} = \dfrac{10}{3}$`] },
+      { p: 0.25, l: [m`$\dfrac{10}{3} \ne \dfrac{8}{3}$ : $\boxed{\text{FAUX}}$`] },
+    ]},
+    { id: "2-4", num: "4/", g: m`<span class="hand">4/</span> Soit $EFG$ un triangle, $M \in [EF]$ et $N \in [EG]$ tels que : $EM = 1 - \cos(20^\circ)$, $EF = \cos(70^\circ)$, $EN = \sin(20^\circ)$ et $EG = 1 + \sin(70^\circ)$.`,
+      enonce: m`Alors les droites $(MN)$ et $(FG)$ sont parallèles.`, pts: 1, fig: "efg", etapes: [
+      { p: 0.25, l: [m`Les angles $20^\circ$ et $70^\circ$ sont complémentaires, donc $\cos(70^\circ) = \sin(20^\circ)$ et $\sin(70^\circ) = \cos(20^\circ)$.`,
+                     m`$\dfrac{EM}{EF} = \dfrac{1 - \cos(20^\circ)}{\sin(20^\circ)}$`, m`$\dfrac{EN}{EG} = \dfrac{\sin(20^\circ)}{1 + \cos(20^\circ)}$`] },
+      { p: 0.25, l: [m`$(1 - \cos 20^\circ)(1 + \cos 20^\circ) = 1 - \cos^2 20^\circ$`, m`$= \sin^2 20^\circ = \sin 20^\circ \times \sin 20^\circ$`,
+                     m`donc $\dfrac{EM}{EF} = \dfrac{EN}{EG}$ <span class="j">(produits en croix égaux)</span>.`] },
+      { p: 0.5, l: [m`De plus $M \in [EF]$ et $N \in [EG]$, donc d'après la réciproque du théorème de Thalès, $(MN) \parallel (FG)$ : $\boxed{\text{VRAI}}$`] },
+    ]},
+  ]},
+  { titre: "Exercice 3", court: "Ex 3", ctx: m`On considère un triangle $ABC$ rectangle et isocèle en $B$ tel que $AB = BC = 2$. Soit $E$ le point de la demi-droite $[BA)$ tel que $AE = AC$.`, fig: "eabc", questions: [
+    { id: "3-1a", num: "1/ a)", enonce: m`Calculer $AC$ et en déduire que $BE = 2 + 2\sqrt{2}$.`, pts: 1, etapes: [
+      { p: 0.5, l: [m`Le triangle $ABC$ est rectangle en $B$, d'après le théorème de Pythagore :`, m`$AC^2 = AB^2 + BC^2 = 4 + 4 = 8$`, m`donc $\boxed{AC = 2\sqrt{2}}$`] },
+      { p: 0.5, l: [m`$E \in [BA)$ et $A$ est entre $B$ et $E$, donc :`, m`$BE = BA + AE = 2 + AC = \boxed{2 + 2\sqrt{2}}$`] },
+    ]},
+    { id: "3-1b", num: "1/ b)", enonce: m`Déterminer $\widehat{BAC}$, puis montrer que $\widehat{AEC} = 22{,}5^\circ$.`, pts: 1, etapes: [
+      { p: 0.25, l: [m`$ABC$ est rectangle et isocèle en $B$, donc`, m`$\widehat{BAC} = \widehat{BCA} = \dfrac{180^\circ - 90^\circ}{2} = \boxed{45^\circ}$`] },
+      { p: 0.75, l: [m`$B$, $A$, $E$ sont alignés dans cet ordre, donc $\widehat{EAC} = 180^\circ - 45^\circ = 135^\circ$.`,
+                     m`Le triangle $AEC$ est isocèle en $A$ ($AE = AC$), donc :`, m`$\widehat{AEC} = \widehat{ACE} = \dfrac{180^\circ - 135^\circ}{2} = \boxed{22{,}5^\circ}$`] },
+    ]},
+    { id: "3-2a", num: "2/ a)", enonce: m`Montrer que $\tan(22{,}5^\circ) = \sqrt{2} - 1$.`, pts: 1, etapes: [
+      { p: 0.5, l: [m`Dans le triangle $BEC$ rectangle en $B$, avec $\widehat{BEC} = \widehat{AEC} = 22{,}5^\circ$ :`,
+                    m`$\tan(22{,}5^\circ) = \dfrac{BC}{BE} = \dfrac{2}{2 + 2\sqrt{2}} = \dfrac{1}{1 + \sqrt{2}}$`] },
+      { p: 0.5, l: [m`$= \dfrac{\sqrt{2} - 1}{(\sqrt{2} + 1)(\sqrt{2} - 1)} = \dfrac{\sqrt{2} - 1}{2 - 1} = \boxed{\sqrt{2} - 1}$`] },
+    ]},
+    { id: "3-2b", num: "2/ b)", enonce: m`Montrer que pour tout réel $x$ mesure d'un angle aigu, on a : $\cos^2 x = \dfrac{1}{1 + \tan^2 x}$.`, pts: 0.75, etapes: [
+      { p: 0.75, l: [m`$x$ étant aigu, $\cos x \ne 0$ et $\tan x = \dfrac{\sin x}{\cos x}$ :`,
+                     m`$1 + \tan^2 x = 1 + \dfrac{\sin^2 x}{\cos^2 x} = \dfrac{\cos^2 x + \sin^2 x}{\cos^2 x} = \dfrac{1}{\cos^2 x}$`,
+                     m`donc $\boxed{\cos^2 x = \dfrac{1}{1 + \tan^2 x}}$`] },
+    ]},
+    { id: "3-2c", num: "2/ c)", enonce: m`En déduire que $\cos^2(22{,}5^\circ) = \dfrac{2 + \sqrt{2}}{4}$, puis que $\sin^2(22{,}5^\circ) = \dfrac{2 - \sqrt{2}}{4}$.`, pts: 1, etapes: [
+      { p: 0.5, l: [m`$\cos^2(22{,}5^\circ) = \dfrac{1}{1 + (\sqrt{2} - 1)^2} = \dfrac{1}{1 + 2 - 2\sqrt{2} + 1}$`, m`$= \dfrac{1}{4 - 2\sqrt{2}}$`,
+                    m`$= \dfrac{4 + 2\sqrt{2}}{(4 - 2\sqrt{2})(4 + 2\sqrt{2})} = \dfrac{4 + 2\sqrt{2}}{16 - 8} = \boxed{\dfrac{2 + \sqrt{2}}{4}}$`] },
+      { p: 0.5, l: [m`$\sin^2(22{,}5^\circ) = 1 - \cos^2(22{,}5^\circ) = \dfrac{4 - 2 - \sqrt{2}}{4} = \boxed{\dfrac{2 - \sqrt{2}}{4}}$`] },
+    ]},
+    { id: "3-3a", num: "3/ a)", g: m`<span class="hand">3/</span> Soit $(\mathcal{C})$ le cercle de diamètre $[EC]$, $O$ son centre et $H$ le projeté orthogonal de $B$ sur $(EC)$.`, gfig: "cercle",
+      enonce: m`Montrer que $B \in (\mathcal{C})$ et que $\widehat{BOC} = 45^\circ$.`, pts: 1.25, etapes: [
+      { p: 0.5, l: [m`Le triangle $EBC$ est rectangle en $B$, donc $B$ appartient au cercle de diamètre $[EC]$ : $\boxed{B \in (\mathcal{C})}$`] },
+      { p: 0.75, l: [m`$OB = OE$ <span class="j">(rayons)</span>, donc $OBE$ est isocèle en $O$ : $\widehat{OBE} = \widehat{OEB} = 22{,}5^\circ$, d'où $\widehat{EOB} = 180^\circ - 45^\circ = 135^\circ$.`,
+                     m`$E$, $O$, $C$ étant alignés : $\widehat{BOC} = 180^\circ - 135^\circ = \boxed{45^\circ}$`] },
+    ]},
+    { id: "3-3b", num: "3/ b)", enonce: m`Montrer que $EC^2 = 16 + 8\sqrt{2}$, puis calculer $BH^2$ en utilisant le triangle $BHO$.`, pts: 1.25, etapes: [
+      { p: 0.5, l: [m`Pythagore dans $EBC$ : $EC^2 = BE^2 + BC^2$`, m`$= (2 + 2\sqrt{2})^2 + 2^2$`, m`$= 4 + 8\sqrt{2} + 8 + 4 = \boxed{16 + 8\sqrt{2}}$`] },
+      { p: 0.75, l: [m`$OB = \dfrac{EC}{2}$, donc $OB^2 = \dfrac{EC^2}{4} = 4 + 2\sqrt{2}$`,
+                     m`Dans le triangle $BHO$ rectangle en $H$, avec $\widehat{BOH} = \widehat{BOC} = 45^\circ$ : $\sin(45^\circ) = \dfrac{BH}{OB}$`,
+                     m`$BH^2 = OB^2 \times \sin^2(45^\circ) = (4 + 2\sqrt{2}) \times \dfrac{1}{2} = \boxed{2 + \sqrt{2}}$`] },
+    ]},
+    { id: "3-4a", num: "4/ a)", g: m`<span class="hand">4/</span> La bissectrice de l'angle $\widehat{ACB}$ coupe le segment $[AB]$ en $J$.`, gfig: "jik",
+      enonce: m`Calculer $BJ$ puis en déduire $CJ^2$.`, pts: 1, etapes: [
+      { p: 0.5, l: [m`$(CJ)$ est la bissectrice de $\widehat{ACB} = 45^\circ$, donc $\widehat{BCJ} = 22{,}5^\circ$. Dans le triangle $JBC$ rectangle en $B$ :`,
+                    m`$BJ = BC \times \tan(22{,}5^\circ) = 2(\sqrt{2} - 1)$`, m`$\boxed{BJ = 2\sqrt{2} - 2}$`] },
+      { p: 0.5, l: [m`$CJ^2 = BC^2 + BJ^2 = 4 + (2\sqrt{2} - 2)^2$`, m`$= 4 + 8 - 8\sqrt{2} + 4 = \boxed{16 - 8\sqrt{2}}$`] },
+    ]},
+    { id: "3-4b", num: "4/ b)", enonce: m`Soit $I$ le milieu de $[AC]$. Les droites $(BI)$ et $(CJ)$ se coupent en $K$. Montrer que les droites $(EC)$ et $(AK)$ sont parallèles.`, pts: 0.75, etapes: [
+      { p: 0.75, l: [m`$ABC$ est isocèle en $B$ et $I$ est le milieu de $[AC]$, donc la médiane $(BI)$ est aussi la bissectrice de $\widehat{ABC}$.`,
+                     m`$K$ est l'intersection des bissectrices $(BI)$ et $(CJ)$ : c'est le centre du cercle inscrit dans $ABC$, donc $(AK)$ est la bissectrice de $\widehat{BAC}$ : $\widehat{BAK} = \dfrac{45^\circ}{2} = 22{,}5^\circ$.`,
+                     m`Ainsi $\widehat{BAK} = \widehat{BEC} = 22{,}5^\circ$ : ce sont deux angles correspondants <span class="j">(sécante $(BE)$)</span>, donc $\boxed{(AK) \parallel (EC)}$`] },
+    ]},
+  ]},
+  ],
+};
+
+/* Causes d'erreur ; "evitable" = points récupérés dans la note potentielle */
+const CAUSES = [
+  { id: "calcul", label: "Calcul / signe", evitable: true },
+  { id: "condition", label: "Oubli de condition ou de justification", evitable: false },
+  { id: "lecture", label: "Mauvaise lecture de la consigne", evitable: true },
+  { id: "regle", label: "Règle non maîtrisée", evitable: false },
+];
+const ETATS = { J: ["Juste", "✓"], P: ["Partiel", "½"], F: ["Faux", "✗"], N: ["Non traité", "–"] };
+
+/* ---------- Calcul en quarts de point (entiers) : aucune erreur d'arrondi ---------- */
+const U = p => Math.round(p * 4);
+const fmt = u => { const v = u / 4; return (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0$/, "")).replace(".", ","); };
+const $ = id => document.getElementById(id);
+const STEPS = [], QS = [];
+DS.exercices.forEach((ex, ei) => { ex.n = ei; ex.questions.forEach(q => {
+  q.ex = ex; q.steps = q.etapes.map((e, i) => {
+    const u = U(e.p);
+    return { id: q.id + "." + (i + 1), q, n: i + 1, l: e.l, u, pu: e.partiel != null ? U(e.partiel) : (u >= 2 ? Math.ceil(u / 2) : null) };
+  });
+  STEPS.push(...q.steps); QS.push(q);
+}); });
+const BY = Object.fromEntries(STEPS.map(s => [s.id, s]));
+
+let S = { steps: {}, name: "" };
+try { const d = JSON.parse(localStorage.getItem(DS.cle) || "null"); if (d && d.steps) S = { steps: d.steps, name: d.name || "" }; } catch (e) {}
+const save = () => { try { localStorage.setItem(DS.cle, JSON.stringify(S)); } catch (e) {} };
+
+const earned = s => { const v = S.steps[s.id]?.s; return v === "J" ? s.u : v === "P" ? (s.pu || 0) : 0; };
+const lost = s => S.steps[s.id] ? s.u - earned(s) : 0;
+const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+const qDone = q => q.steps.every(s => S.steps[s.id]);
+const qGot = q => sum(q.steps, earned), qTot = q => sum(q.steps, s => s.u), qLost = q => sum(q.steps, lost);
+const exQs = ex => QS.filter(q => q.ex === ex);
+const qName = q => `${q.ex.court} · ${q.num}`;
+function totals() {
+  const score = sum(STEPS, earned), by = {};
+  [...CAUSES, { id: "none" }].forEach(c => by[c.id] = { n: 0, u: 0 });
+  STEPS.forEach(s => { const l = lost(s); if (l) { const c = S.steps[s.id].c || "none"; by[c].n++; by[c].u += l; } });
+  const rec = sum(CAUSES.filter(c => c.evitable), c => by[c.id].u);
+  return { score, pot: score + rec, by, done: QS.filter(qDone).length };
+}
+
+/* ---------- Rendu ---------- */
+const esc = x => String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tex = str => str.replace(/\$([^$]+?)\$/g, (_, t) => {
+  if (window.katex) { try { return katex.renderToString(t, { throwOnError: false }); } catch (e) {} }
+  return "<code>" + esc(t) + "</code>";
+});
+const sid = id => id.replace(/\./g, "-");
+const figure = k => k && FIGS && FIGS[k] ? `<details class="fig"><summary>Voir la figure</summary><div class="sv">${FIGS[k]}</div></details>` : "";
+const lineHTML = t => `<div class="ln${/^\$\s*(=|\\iff|\\Longrightarrow)/.test(t) ? " cont" : ""}">${tex(t)}</div>`;
+
+function ctl(s) {
+  const cur = S.steps[s.id] || {}, val = { J: s.u, P: s.pu, F: 0, N: 0 };
+  let h = `<div class="seg" role="group" aria-label="Évaluer cette étape">` + ["J", "P", "F", "N"].map(k => {
+    const off = k === "P" && s.pu == null;
+    return `<button class="${k}${cur.s === k ? " on" : ""}" data-act="st" data-id="${s.id}" data-v="${k}" aria-pressed="${cur.s === k}"${off ? ' disabled title="Pas de note partielle pour une étape à 0,25 pt"' : ""}><b>${ETATS[k][0]}</b><span>${off ? "—" : fmt(val[k]) + " pt"}</span></button>`;
+  }).join("") + "</div>";
+  if (cur.s && cur.s !== "J") h += `<div class="why"><p>Pourquoi&nbsp;?</p><div class="chips">` + CAUSES.map(c =>
+    `<button class="chip${cur.c === c.id ? " on" : ""}" data-act="ca" data-id="${s.id}" data-v="${c.id}" aria-pressed="${cur.c === c.id}">${c.label}</button>`).join("") + "</div></div>";
+  return h;
+}
+const qsHTML = q => `<b>${fmt(qGot(q))}</b> <span>/ ${fmt(qTot(q))}</span>` +
+  (qDone(q) ? `<em class="ok">✓ évaluée</em>` : `<em>${q.steps.filter(s => S.steps[s.id]).length}/${q.steps.length} étape${q.steps.length > 1 ? "s" : ""}</em>`);
+
+function render() {
+  const errs = [], tot = sum(STEPS, s => s.u);
+  if (tot !== U(DS.total)) errs.push(`total des étapes = ${fmt(tot)} au lieu de ${DS.total}`);
+  QS.forEach(q => { if (qTot(q) !== U(q.pts)) errs.push(`${qName(q)} : ${fmt(qTot(q))} pt au lieu de ${fmt(U(q.pts))}`); });
+  let h = errs.length ? `<div class="warn"><b>Barème incohérent :</b> ${errs.map(esc).join(" ; ")}</div>` : "";
+  if (!window.katex) h += `<div class="warn">Les formules s'affichent en code brut : une connexion internet est nécessaire pour les afficher correctement.</div>`;
+  DS.exercices.forEach(ex => {
+    h += `<div class="exh" id="ex-${ex.n + 1}"><h2 class="hand">${esc(ex.titre)} <small>(${fmt(sum(exQs(ex), qTot))} points)</small></h2><span id="exs-${ex.n + 1}"></span></div>`;
+    if (ex.ctx) h += `<p class="ctx">${tex(ex.ctx)}</p>`;
+    h += figure(ex.fig);
+    exQs(ex).forEach(q => {
+      if (q.g) h += `<p class="grp">${tex(q.g)}</p>` + figure(q.gfig);
+      h += `<section class="q" id="q-${q.id}"><div class="qh"><div class="qn hand">${esc(q.num)}</div><div class="qs" id="qs-${q.id}">${qsHTML(q)}</div></div>` +
+           `<p class="en">${tex(q.enonce)}</p>` + figure(q.fig);
+      q.steps.forEach(s => {
+        const st = S.steps[s.id]?.s;
+        h += `<div class="st"><div class="mg"><span class="hand">${fmt(s.u)}</span><span class="ic ${st || ""}" id="ic-${sid(s.id)}" aria-hidden="true">${st ? ETATS[st][1] : ""}</span></div>` +
+             `<div class="tx">${s.l.map(lineHTML).join("")}</div><div class="ctl" id="c-${sid(s.id)}">${ctl(s)}</div></div>`;
+      });
+      if (q.rem) h += `<div class="rem"><b>Remarque (non notée) :</b> ${tex(q.rem)}</div>`;
+      h += "</section>";
+    });
+  });
+  $("app").innerHTML = h;
+  $("nav").innerHTML = DS.exercices.map(ex => `<button data-go="ex-${ex.n + 1}" id="nv-${ex.n + 1}"></button>`).join("") + `<button data-go="bilan">Bilan</button>`;
+  $("eleve").value = S.name;
+  refresh();
+}
+
+function refresh() {
+  const T = totals();
+  $("hs").textContent = fmt(T.score);
+  $("hb").firstElementChild.style.width = (100 * T.done / QS.length) + "%";
+  $("hb").setAttribute("aria-valuenow", T.done); $("hb").setAttribute("aria-valuemax", QS.length);
+  $("hp").textContent = `${T.done} / ${QS.length}`;
+  $("hq").textContent = `Potentiel ${fmt(T.pot)}`;
+  DS.exercices.forEach(ex => {
+    const got = sum(exQs(ex), qGot), tot = sum(exQs(ex), qTot);
+    $("nv-" + (ex.n + 1)).innerHTML = `${ex.court}&nbsp; <b>${fmt(got)}</b>/${fmt(tot)}`;
+    $("exs-" + (ex.n + 1)).innerHTML = `${fmt(got)} <em>/ ${fmt(tot)}</em>`;
+  });
+
+  const lostAll = sum(Object.values(T.by), c => c.u);
+  let b = `<div class="big"><div><span>Note obtenue</span><b>${fmt(T.score)}</b> <small>/ 20</small></div>` +
+          `<div><span>Note potentielle</span><b>${fmt(T.pot)}</b> <small>/ 20</small><em>sans les erreurs de calcul et de lecture</em></div></div>`;
+  if (T.done < QS.length) b += `<p class="note">${QS.length - T.done} question${QS.length - T.done > 1 ? "s" : ""} pas encore entièrement évaluée${QS.length - T.done > 1 ? "s" : ""}.</p>`;
+
+  b += "<h3>Par exercice</h3>" + DS.exercices.map(ex => {
+    const got = sum(exQs(ex), qGot), tot = sum(exQs(ex), qTot);
+    return `<div class="row"><div>${esc(ex.titre)}</div><div class="v">${fmt(got)} <small>/ ${fmt(tot)}</small></div><div class="trk"><i style="width:${100 * got / tot}%"></i></div></div>`;
+  }).join("");
+
+  b += "<h3>Origine des points perdus</h3>";
+  const rows = [...CAUSES, { id: "none", label: "Cause non précisée" }].filter(c => T.by[c.id].n);
+  b += rows.length ? rows.map(c => `<div class="row ${c.evitable ? "av" : "na"}"><div>${esc(c.label)}${c.evitable ? '<span class="tag">évitable</span>' : ""}</div>` +
+      `<div class="v">−${fmt(T.by[c.id].u)} pt <small>(${T.by[c.id].n}×)</small></div><div class="trk"><i style="width:${100 * T.by[c.id].u / lostAll}%"></i></div></div>`).join("")
+    : `<p class="empty">Aucun point perdu pour l'instant.</p>`;
+
+  b += "<h3>À refaire seul(e)</h3>";
+  const redo = QS.filter(q => qLost(q) > 0).sort((a, c) => qLost(c) - qLost(a) || qLost(c) / qTot(c) - qLost(a) / qTot(a));
+  b += redo.length ? `<ol class="redo">` + redo.map((q, i) => `<li><button data-go="q-${q.id}"><span class="n">${i + 1}</span><span class="t">${esc(qName(q))}</span><span class="l">−${fmt(qLost(q))} pt</span><span class="w">${esc(mainCause(q))} · ${fmt(qGot(q))}/${fmt(qTot(q))}</span></button></li>`).join("") + "</ol>"
+    : `<p class="empty">Rien à refaire pour l'instant.</p>`;
+  $("bb").innerHTML = b;
+}
+function mainCause(q) {
+  const acc = {}; q.steps.forEach(s => { const l = lost(s); if (l) { const c = S.steps[s.id].c || "none"; acc[c] = (acc[c] || 0) + l; } });
+  const best = Object.entries(acc).sort((a, b) => b[1] - a[1])[0];
+  return best ? (CAUSES.find(c => c.id === best[0])?.label || "Cause non précisée") : "";
+}
+function updStep(id) {
+  const s = BY[id], st = S.steps[id]?.s, ic = $("ic-" + sid(id));
+  $("c-" + sid(id)).innerHTML = ctl(s);
+  ic.className = "ic " + (st || ""); ic.textContent = st ? ETATS[st][1] : "";
+  $("qs-" + s.q.id).innerHTML = qsHTML(s.q);
+  refresh();
+}
+
+/* ---------- Rapport ---------- */
+function report() {
+  const T = totals(), L = [`${DS.titre} — ${DS.sousTitre}`];
+  if (S.name.trim()) L.push(`Élève : ${S.name.trim()}`);
+  L.push(`Note : ${fmt(T.score)} / 20`, `Note potentielle : ${fmt(T.pot)} / 20 (sans les erreurs de calcul et de lecture)`, `Questions évaluées : ${T.done}/${QS.length}`, "");
+  DS.exercices.forEach(ex => {
+    L.push(`${ex.titre} : ${fmt(sum(exQs(ex), qGot))} / ${fmt(sum(exQs(ex), qTot))}`);
+    exQs(ex).forEach(q => L.push(`  • ${q.num} : ${fmt(qGot(q))} / ${fmt(qTot(q))}${qDone(q) ? "" : " (incomplet)"}`));
+  });
+  const rows = [...CAUSES, { id: "none", label: "Cause non précisée" }].filter(c => T.by[c.id].n);
+  if (rows.length) { L.push("", "Points perdus :"); rows.forEach(c => L.push(`  • ${c.label} : −${fmt(T.by[c.id].u)} pt (${T.by[c.id].n}×)`)); }
+  const redo = QS.filter(q => qLost(q) > 0).sort((a, c) => qLost(c) - qLost(a));
+  if (redo.length) { L.push("", "À refaire seul(e) :"); redo.forEach((q, i) => L.push(`  ${i + 1}. ${qName(q)} (−${fmt(qLost(q))} pt)`)); }
+  return L.join("\n");
+}
+let tt = 0;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1900); }
+function copyReport() {
+  const txt = report(), fallback = () => { $("mt").value = txt; $("modal").hidden = false; $("mt").focus(); $("mt").select(); };
+  try { navigator.clipboard.writeText(txt).then(() => toast("Rapport copié ✓"), fallback); } catch (e) { fallback(); }
+}
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const go = id => id === "top" ? scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }) : $(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+
+/* ---------- Événements ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act],[data-go]"); if (!b || b.disabled) return;
+  if (b.dataset.go) return go(b.dataset.go);
+  const { act, id, v } = b.dataset;
+  if (act === "st") { const cur = S.steps[id]; if (cur && cur.s === v) delete S.steps[id]; else S.steps[id] = { s: v, c: v === "J" ? null : (cur?.c || null) }; save(); updStep(id); }
+  else if (act === "ca") { const cur = S.steps[id]; if (cur) { cur.c = cur.c === v ? null : v; save(); updStep(id); } }
+  else if (act === "ask") { $("cf").hidden = false; }
+  else if (act === "no") { $("cf").hidden = true; }
+  else if (act === "yes") { S = { steps: {}, name: "" }; save(); $("cf").hidden = true; render(); go("top"); toast("Auto-évaluation effacée"); }
+  else if (act === "copy") copyReport();
+  else if (act === "close") $("modal").hidden = true;
+});
+$("eleve").addEventListener("input", e => { S.name = e.target.value; save(); });
+const hh = new ResizeObserver(() => document.documentElement.style.setProperty("--hh", $("top").offsetHeight + "px"));
+hh.observe($("top"));
+
+render();
+}
+</script>
+</body>
+</html>
