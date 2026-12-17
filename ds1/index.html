@@ -163,6 +163,11 @@ details.fig[open] summary::before{transform:rotate(90deg)}
 .cf{margin:10px 2px 0;padding:12px;border-radius:12px;background:var(--ko-s)}
 .cf p{margin:0 0 10px;font-weight:600;color:var(--ko)}
 .cf .acts{margin:0}
+.envoi{margin:14px 2px 0}
+.envoi .btn{width:100%}
+.est{margin:8px 2px 0;font-size:14px;color:var(--muted)}
+.est.ok{color:var(--ok);font-weight:600}.est.mid{color:var(--mid);font-weight:600}.est.ko{color:var(--ko);font-weight:600}
+.est button{border:0;background:none;padding:0;font-weight:700;color:var(--pen);text-decoration:underline;text-underline-offset:2px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 footer p{margin:2px 0}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
@@ -196,8 +201,9 @@ footer p{margin:2px 0}
 <section id="bilan" aria-labelledby="bt">
   <h2 class="hand" id="bt">Bilan</h2>
   <div id="bb"></div>
-  <label class="fld" for="eleve"><span>Nom et classe (facultatif, pour le rapport)</span><input id="eleve" autocomplete="off" placeholder="ex. Yasmine, 1ère année 3"></label>
-  <div class="acts"><button class="btn" id="rz" data-act="ask">↺ Réinitialiser</button><button class="btn pri" data-act="copy">Copier le rapport</button></div>
+  <label class="fld" for="eleve"><span id="elt">Nom et classe (facultatif, pour le rapport)</span><input id="eleve" autocomplete="off" maxlength="80" placeholder="ex. Yasmine, 1ère année 3"></label>
+  <div class="envoi" id="envoi" hidden><button class="btn pri" id="sd" data-act="send">Envoyer au professeur</button><p class="est" id="est" role="status"></p></div>
+  <div class="acts"><button class="btn" id="rz" data-act="ask">↺ Réinitialiser</button><button class="btn pri" id="cp" data-act="copy">Copier le rapport</button></div>
   <div class="cf" id="cf" hidden><p>Effacer toute ton auto-évaluation ?</p><div class="acts"><button class="btn" data-act="no">Annuler</button><button class="btn dng" data-act="yes">Oui, effacer</button></div></div>
 </section>
 <footer><p>Lycée Pilote Nabeul · Prof : Sami Ben Rhim</p><p>Tes choix restent enregistrés sur cet appareil.</p></footer>
@@ -215,8 +221,12 @@ footer p{margin:2px 0}
    ====================================================================== */
 const m = String.raw;
 const FIGS = {"mnp": "<svg viewBox=\"0 0 220.0 152.0\" width=\"220.0\" role=\"img\" aria-label=\"Triangle MNP rectangle en N, angle x en M\"><line class=\"l\" x1=\"26.0\" y1=\"126.0\" x2=\"194.0\" y2=\"126.0\"/><line class=\"l\" x1=\"194.0\" y1=\"126.0\" x2=\"194.0\" y2=\"26.0\"/><line class=\"l\" x1=\"26.0\" y1=\"126.0\" x2=\"194.0\" y2=\"26.0\"/><path class=\"ra\" d=\"M185.0 126.0L185.0 117.0L194.0 117.0\"/><path class=\"ar\" d=\"M56.0 126.0A30 30 0 0 0 51.8 110.7\"/><text class=\"an\" x=\"65.5\" y=\"119.1\">x</text><circle class=\"pt\" cx=\"26.0\" cy=\"126.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"194.0\" cy=\"126.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"194.0\" cy=\"26.0\" r=\"2.6\"/><text class=\"lb\" x=\"12.0\" y=\"132.0\">M</text><text class=\"lb\" x=\"202.0\" y=\"142.0\">N</text><text class=\"lb\" x=\"202.0\" y=\"22.0\">P</text></svg>", "abc": "<svg viewBox=\"0 0 326.0 247.2\" width=\"326.0\" role=\"img\" aria-label=\"Triangle ABC rectangle en A avec H sur [BC] et D sur [AC]\"><line class=\"l\" x1=\"148.0\" y1=\"28.0\" x2=\"28.0\" y2=\"162.2\"/><line class=\"l\" x1=\"28.0\" y1=\"162.2\" x2=\"298.0\" y2=\"162.2\"/><line class=\"l\" x1=\"148.0\" y1=\"28.0\" x2=\"298.0\" y2=\"162.2\"/><line class=\"c\" x1=\"148.0\" y1=\"28.0\" x2=\"148.0\" y2=\"162.2\"/><line class=\"c\" x1=\"148.0\" y1=\"162.2\" x2=\"214.7\" y2=\"87.6\"/><path class=\"ra\" d=\"M142.0 34.7L148.7 40.7L154.7 34.0\"/><path class=\"ra\" d=\"M148.0 153.2L157.0 153.2L157.0 162.2\"/><path class=\"ra\" d=\"M208.7 94.3L215.4 100.3L221.4 93.6\"/><circle class=\"pt\" cx=\"148.0\" cy=\"28.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"162.2\" r=\"2.6\"/><circle class=\"pt\" cx=\"298.0\" cy=\"162.2\" r=\"2.6\"/><circle class=\"pt\" cx=\"148.0\" cy=\"162.2\" r=\"2.6\"/><circle class=\"pt\" cx=\"214.7\" cy=\"87.6\" r=\"2.6\"/><text class=\"lb\" x=\"148.0\" y=\"18.0\">A</text><text class=\"lb\" x=\"14.0\" y=\"168.2\">B</text><text class=\"lb\" x=\"310.0\" y=\"168.2\">C</text><text class=\"lb\" x=\"146.0\" y=\"182.2\">H</text><text class=\"lb\" x=\"226.7\" y=\"83.6\">D</text><line class=\"dm\" x1=\"28.0\" y1=\"198.2\" x2=\"148.0\" y2=\"198.2\"/><line class=\"tk2\" x1=\"28.0\" y1=\"193.2\" x2=\"28.0\" y2=\"203.2\"/><line class=\"tk2\" x1=\"148.0\" y1=\"193.2\" x2=\"148.0\" y2=\"203.2\"/><text class=\"dl\" x=\"88.0\" y=\"215.2\">4</text><line class=\"dm\" x1=\"148.0\" y1=\"198.2\" x2=\"298.0\" y2=\"198.2\"/><line class=\"tk2\" x1=\"148.0\" y1=\"193.2\" x2=\"148.0\" y2=\"203.2\"/><line class=\"tk2\" x1=\"298.0\" y1=\"193.2\" x2=\"298.0\" y2=\"203.2\"/><text class=\"dl\" x=\"223.0\" y=\"215.2\">5</text></svg>", "efg": "<svg viewBox=\"0 0 244.0 178.0\" width=\"244.0\" role=\"img\" aria-label=\"Triangle EFG avec M sur [EF] et N sur [EG]\"><line class=\"l\" x1=\"26.0\" y1=\"130.0\" x2=\"94.0\" y2=\"26.0\"/><line class=\"l\" x1=\"94.0\" y1=\"26.0\" x2=\"218.0\" y2=\"130.0\"/><line class=\"l\" x1=\"26.0\" y1=\"130.0\" x2=\"218.0\" y2=\"130.0\"/><line class=\"c\" x1=\"51.8\" y1=\"90.5\" x2=\"99.0\" y2=\"130.0\"/><circle class=\"pt\" cx=\"26.0\" cy=\"130.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"94.0\" cy=\"26.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"218.0\" cy=\"130.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"51.8\" cy=\"90.5\" r=\"2.6\"/><circle class=\"pt\" cx=\"99.0\" cy=\"130.0\" r=\"2.6\"/><text class=\"lb\" x=\"13.0\" y=\"136.0\">E</text><text class=\"lb\" x=\"94.0\" y=\"16.0\">F</text><text class=\"lb\" x=\"230.0\" y=\"136.0\">G</text><text class=\"lb\" x=\"36.8\" y=\"90.5\">M</text><text class=\"lb\" x=\"99.0\" y=\"149.0\">N</text><text class=\"dl\" x=\"122.0\" y=\"168.0\">figure non à l’échelle</text></svg>", "eabc": "<svg viewBox=\"0 0 136.0 249.1\" width=\"136.0\" role=\"img\" aria-label=\"Triangle ABC rectangle isocèle en B, E sur la demi-droite [BA) avec AE = AC\"><line class=\"l\" x1=\"28.0\" y1=\"28.0\" x2=\"28.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"221.1\" x2=\"108.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"141.1\" x2=\"108.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"28.0\" x2=\"108.0\" y2=\"221.1\"/><path class=\"ra\" d=\"M28.0 212.1L37.0 212.1L37.0 221.1\"/><line class=\"tk\" x1=\"22.0\" y1=\"86.8\" x2=\"34.0\" y2=\"86.8\"/><line class=\"tk\" x1=\"22.0\" y1=\"82.3\" x2=\"34.0\" y2=\"82.3\"/><line class=\"tk\" x1=\"70.7\" y1=\"175.3\" x2=\"62.2\" y2=\"183.8\"/><line class=\"tk\" x1=\"73.8\" y1=\"178.5\" x2=\"65.3\" y2=\"187.0\"/><line class=\"tk\" x1=\"22.0\" y1=\"181.1\" x2=\"34.0\" y2=\"181.1\"/><line class=\"tk\" x1=\"68.0\" y1=\"215.1\" x2=\"68.0\" y2=\"227.1\"/><circle class=\"pt\" cx=\"28.0\" cy=\"28.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"141.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"221.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"108.0\" cy=\"221.1\" r=\"2.6\"/><text class=\"lb\" x=\"14.0\" y=\"28.0\">E</text><text class=\"lb\" x=\"13.0\" y=\"146.1\">A</text><text class=\"lb\" x=\"14.0\" y=\"229.1\">B</text><text class=\"lb\" x=\"120.0\" y=\"229.1\">C</text><text class=\"dl\" x=\"12.0\" y=\"186.1\">2</text><text class=\"dl\" x=\"68.0\" y=\"241.1\">2</text></svg>", "cercle": "<svg viewBox=\"0 0 225.7 225.7\" width=\"225.7\" role=\"img\" aria-label=\"Cercle de diamètre [EC] de centre O passant par B, H projeté de B sur (EC)\"><circle class=\"ci\" cx=\"112.8\" cy=\"112.8\" r=\"88.8\"/><line class=\"l\" x1=\"78.8\" y1=\"30.8\" x2=\"78.8\" y2=\"194.9\"/><line class=\"l\" x1=\"78.8\" y1=\"194.9\" x2=\"146.8\" y2=\"194.9\"/><line class=\"l\" x1=\"78.8\" y1=\"126.9\" x2=\"146.8\" y2=\"194.9\"/><line class=\"l\" x1=\"78.8\" y1=\"30.8\" x2=\"146.8\" y2=\"194.9\"/><line class=\"c\" x1=\"112.8\" y1=\"112.8\" x2=\"78.8\" y2=\"194.9\"/><line class=\"c\" x1=\"78.8\" y1=\"194.9\" x2=\"136.9\" y2=\"170.9\"/><path class=\"ra\" d=\"M128.6 174.3L132.0 182.6L140.3 179.2\"/><path class=\"ra\" d=\"M78.8 185.9L87.8 185.9L87.8 194.9\"/><path class=\"ar\" d=\"M120.5 131.3A20 20 0 0 1 105.2 131.3\"/><text class=\"an\" x=\"112.8\" y=\"147.8\">45°</text><circle class=\"pt\" cx=\"78.8\" cy=\"30.8\" r=\"2.6\"/><circle class=\"pt\" cx=\"78.8\" cy=\"126.9\" r=\"2.6\"/><circle class=\"pt\" cx=\"78.8\" cy=\"194.9\" r=\"2.6\"/><circle class=\"pt\" cx=\"146.8\" cy=\"194.9\" r=\"2.6\"/><circle class=\"pt\" cx=\"112.8\" cy=\"112.8\" r=\"2.6\"/><circle class=\"pt\" cx=\"136.9\" cy=\"170.9\" r=\"2.6\"/><text class=\"lb\" x=\"64.8\" y=\"28.8\">E</text><text class=\"lb\" x=\"63.8\" y=\"131.9\">A</text><text class=\"lb\" x=\"64.8\" y=\"204.9\">B</text><text class=\"lb\" x=\"159.8\" y=\"202.9\">C</text><text class=\"lb\" x=\"125.8\" y=\"108.8\">O</text><text class=\"lb\" x=\"149.9\" y=\"172.9\">H</text><text class=\"lb\" x=\"35.3\" y=\"46.8\">(C)</text></svg>", "jik": "<svg viewBox=\"0 0 136.0 249.1\" width=\"136.0\" role=\"img\" aria-label=\"Bissectrices (CJ) et (BI) se coupant en K, droite (AK) parallèle à (EC)\"><line class=\"l\" x1=\"28.0\" y1=\"28.0\" x2=\"28.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"221.1\" x2=\"108.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"141.1\" x2=\"108.0\" y2=\"221.1\"/><line class=\"l\" x1=\"28.0\" y1=\"28.0\" x2=\"108.0\" y2=\"221.1\"/><line class=\"c\" x1=\"108.0\" y1=\"221.1\" x2=\"28.0\" y2=\"188.0\"/><line class=\"c\" x1=\"28.0\" y1=\"221.1\" x2=\"68.0\" y2=\"181.1\"/><line class=\"c\" x1=\"28.0\" y1=\"141.1\" x2=\"51.4\" y2=\"197.7\"/><path class=\"ra\" d=\"M28.0 212.1L37.0 212.1L37.0 221.1\"/><path class=\"pa\" d=\"M61.1 120.9L68.0 124.6L70.3 117.1\"/><path class=\"pa\" d=\"M32.8 165.8L39.7 169.4L42.0 162.0\"/><circle class=\"pt\" cx=\"28.0\" cy=\"28.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"141.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"221.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"108.0\" cy=\"221.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"28.0\" cy=\"188.0\" r=\"2.6\"/><circle class=\"pt\" cx=\"68.0\" cy=\"181.1\" r=\"2.6\"/><circle class=\"pt\" cx=\"51.4\" cy=\"197.7\" r=\"2.6\"/><text class=\"lb\" x=\"14.0\" y=\"28.0\">E</text><text class=\"lb\" x=\"13.0\" y=\"146.1\">A</text><text class=\"lb\" x=\"14.0\" y=\"229.1\">B</text><text class=\"lb\" x=\"120.0\" y=\"229.1\">C</text><text class=\"lb\" x=\"14.0\" y=\"193.0\">J</text><text class=\"lb\" x=\"79.0\" y=\"176.1\">I</text><text class=\"lb\" x=\"55.4\" y=\"214.7\">K</text></svg>"};
+/* Adresse de réception des bilans (application Web Google Apps Script, se termine par /exec).
+   Vide : pas de bouton d'envoi, l'élève peut seulement copier son rapport. */
+const ENVOI = "";
 const DS = {
   cle: "autoeval:ds1-1ere-lpn-2026-12",
+  onglet: "DS1",
   titre: "Auto-évaluation DS1",
   sousTitre: "Mathématiques · 1ère année · 10 décembre 2026",
   total: 20,
@@ -485,6 +495,7 @@ function refresh() {
   b += redo.length ? `<ol class="redo">` + redo.map((q, i) => `<li><button data-go="q-${q.id}"><span class="n">${i + 1}</span><span class="t">${esc(qName(q))}</span><span class="l">−${fmt(qLost(q))} pt</span><span class="w">${esc(mainCause(q))} · ${fmt(qGot(q))}/${fmt(qTot(q))}</span></button></li>`).join("") + "</ol>"
     : `<p class="empty">Rien à refaire pour l'instant.</p>`;
   $("bb").innerHTML = b;
+  majEnvoi();
 }
 function mainCause(q) {
   const acc = {}; q.steps.forEach(s => { const l = lost(s); if (l) { const c = S.steps[s.id].c || "none"; acc[c] = (acc[c] || 0) + l; } });
@@ -520,6 +531,76 @@ function copyReport() {
   const txt = report(), fallback = () => { $("mt").value = txt; $("modal").hidden = false; $("mt").focus(); $("mt").select(); };
   try { navigator.clipboard.writeText(txt).then(() => toast("Rapport copié ✓"), fallback); } catch (e) { fallback(); }
 }
+
+/* ---------- Envoi au professeur (une ligne du classeur Google Sheets) ----------
+   Une ligne par élève et par appareil : un nouvel envoi remplace la ligne précédente.
+   Les clés de la ligne sont exactement les en-têtes de l'onglet DS.onglet. */
+const CLE_ENVOI = DS.cle + ":envoi";
+let envoiEnCours = false, avis = "";
+const hache = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, "0"); };
+const cleNom = n => n.normalize("NFD").replace(/\p{M}+/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const nomOk = () => cleNom(S.name).length >= 2;
+const ecrireEnvoi = r => { try { localStorage.setItem(CLE_ENVOI, JSON.stringify(r)); } catch (e) {} };
+function lireEnvoi() {
+  let r = null; try { r = JSON.parse(localStorage.getItem(CLE_ENVOI) || "null"); } catch (e) {}
+  if (!r || typeof r.dev !== "string" || !/^[\w-]{8,40}$/.test(r.dev))
+    r = { dev: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12), faits: {} };
+  if (!r.faits || typeof r.faits !== "object") r.faits = {};
+  return r;
+}
+function ligneTableau() {
+  const T = totals(), L = { "Élève": S.name.trim() };
+  L[`Note /${DS.total}`] = T.score / 4;
+  L[`Note potentielle /${DS.total}`] = T.pot / 4;
+  DS.exercices.forEach(ex => L[`${ex.court} /${fmt(sum(exQs(ex), qTot))}`] = sum(exQs(ex), qGot) / 4);
+  L[`Questions évaluées /${QS.length}`] = T.done;
+  [...CAUSES, { id: "none", label: "Cause non précisée" }].forEach(c => L["Pts perdus : " + c.label[0].toLowerCase() + c.label.slice(1)] = T.by[c.id].u / 4);
+  L["À refaire"] = QS.filter(q => qLost(q) > 0).sort((a, c) => qLost(c) - qLost(a)).map(q => `${qName(q)} (−${fmt(qLost(q))})`).join(" ; ");
+  QS.forEach(q => L[qName(q)] = qDone(q) ? qGot(q) / 4 : "");
+  return L;
+}
+const quand = t => { const d = new Date(t), z = n => String(n).padStart(2, "0"); return `${z(d.getDate())}/${z(d.getMonth() + 1)} à ${z(d.getHours())}h${z(d.getMinutes())}`; };
+const lien = q => `<button data-go="q-${q.id}">${esc(qName(q))}</button>`;
+function majEnvoi() {
+  if (!ENVOI || envoiEnCours) return;
+  const k = cleNom(S.name), fait = k.length >= 2 ? lireEnvoi().faits[k] : null;
+  const aJour = !!fait && fait.sig === hache(JSON.stringify(ligneTableau()));
+  $("sd").textContent = fait ? "Renvoyer au professeur" : "Envoyer au professeur";
+  $("sd").classList.toggle("pri", !aJour);
+  let cls = "", h = "";
+  if (avis === "manque") {
+    const m = QS.filter(q => !qDone(q)), parts = [];
+    if (!nomOk()) parts.push("écris ton nom et ta classe");
+    if (m.length) parts.push(m.length <= 3 ? `évalue ${m.length > 1 ? "les questions" : "la question"} ${m.map(lien).join(", ")}`
+                                           : `évalue les ${m.length} questions qui restent (à commencer par ${lien(m[0])})`);
+    if (parts.length) { cls = "mid"; h = `Avant d'envoyer, ${parts.join(", puis ")}.`; } else avis = "";
+  } else if (avis === "echec") { cls = "ko"; h = "L'envoi a échoué. Vérifie ta connexion puis réessaie, ou copie le rapport."; }
+  if (!h) {
+    if (aJour) { cls = "ok"; h = `✓ Envoyé le ${quand(fait.at)}.`; }
+    else if (fait) { cls = "mid"; h = `Modifié depuis l'envoi du ${quand(fait.at)} : renvoie pour mettre à jour.`; }
+    else h = "Ton nom, ta note et le détail par question seront transmis à ton professeur.";
+  }
+  $("est").className = "est" + (cls ? " " + cls : ""); $("est").innerHTML = h;
+}
+async function envoyer() {
+  if (envoiEnCours) return;
+  if (!nomOk() || QS.some(q => !qDone(q))) { avis = "manque"; majEnvoi(); if (!nomOk()) $("eleve").focus(); return; }
+  const ligne = ligneTableau(), sig = hache(JSON.stringify(ligne)), k = cleNom(S.name), rec = lireEnvoi();
+  ecrireEnvoi(rec);   // l'identifiant de l'appareil est gardé même si l'envoi échoue : pas de doublon au nouvel essai
+  envoiEnCours = true; $("sd").disabled = true; $("sd").textContent = "Envoi…";
+  $("est").className = "est"; $("est").textContent = "Envoi en cours…";
+  let ok = false;
+  const ctl = new AbortController(), minuteur = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const r = await fetch(ENVOI, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: ctl.signal,
+                                   body: JSON.stringify({ onglet: DS.onglet, id: rec.dev + "-" + hache(k), ligne }) });
+    ok = (await r.json()).ok === true;
+  } catch (e) {} finally { clearTimeout(minuteur); }
+  envoiEnCours = false; $("sd").disabled = false;
+  if (ok) { rec.faits[k] = { at: Date.now(), sig }; ecrireEnvoi(rec); avis = ""; toast("Bilan envoyé ✓"); }
+  else avis = "echec";
+  majEnvoi();
+}
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const go = id => id === "top" ? scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }) : $(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
 
@@ -532,11 +613,13 @@ document.addEventListener("click", e => {
   else if (act === "ca") { const cur = S.steps[id]; if (cur) { cur.c = cur.c === v ? null : v; save(); updStep(id); } }
   else if (act === "ask") { $("cf").hidden = false; }
   else if (act === "no") { $("cf").hidden = true; }
-  else if (act === "yes") { S = { steps: {}, name: "" }; save(); $("cf").hidden = true; render(); go("top"); toast("Auto-évaluation effacée"); }
+  else if (act === "yes") { S = { steps: {}, name: "" }; avis = ""; save(); $("cf").hidden = true; render(); go("top"); toast("Auto-évaluation effacée"); }
   else if (act === "copy") copyReport();
+  else if (act === "send") envoyer();
   else if (act === "close") $("modal").hidden = true;
 });
-$("eleve").addEventListener("input", e => { S.name = e.target.value; save(); });
+$("eleve").addEventListener("input", e => { S.name = e.target.value; save(); majEnvoi(); });
+if (ENVOI) { $("envoi").hidden = false; $("elt").textContent = "Nom et classe (obligatoire pour l'envoi)"; $("cp").classList.remove("pri"); }
 const hh = new ResizeObserver(() => document.documentElement.style.setProperty("--hh", $("top").offsetHeight + "px"));
 hh.observe($("top"));
 
